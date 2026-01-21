@@ -1,15 +1,14 @@
-import { pgTable, text, serial, integer, boolean } from "drizzle-orm/pg-core";
-import { createInsertSchema } from "drizzle-zod";
 import { z } from "zod";
 
-export const inquiries = pgTable("inquiries", {
-  id: serial("id").primaryKey(),
-  name: text("name").notNull(),
-  email: text("email").notNull(),
-  message: text("message").notNull(),
+export const insertInquirySchema = z.object({
+  name: z.string().min(1, "Name is required"),
+  email: z.string().email("Invalid email address"),
+  message: z.string().min(1, "Message is required"),
 });
 
-export const insertInquirySchema = createInsertSchema(inquiries).omit({ id: true });
+export const inquirySchema = insertInquirySchema.extend({
+  id: z.number(),
+});
 
-export type Inquiry = typeof inquiries.$inferSelect;
+export type Inquiry = z.infer<typeof inquirySchema>;
 export type InsertInquiry = z.infer<typeof insertInquirySchema>;

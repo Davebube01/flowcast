@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { insertInquirySchema, inquiries } from './schema';
+import { insertInquirySchema, type Inquiry } from './schema';
 
 export const errorSchemas = {
   validation: z.object({
@@ -21,7 +21,7 @@ export const api = {
       path: '/api/inquiries',
       input: insertInquirySchema,
       responses: {
-        201: z.custom<typeof inquiries.$inferSelect>(),
+        201: z.custom<Inquiry>(),
         400: errorSchemas.validation,
       },
     },
@@ -39,3 +39,5 @@ export function buildUrl(path: string, params?: Record<string, string | number>)
   }
   return url;
 }
+
+export * from './schema';
