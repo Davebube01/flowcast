@@ -12,7 +12,7 @@
   --background: 220 30% 98%;      /* Very light cool gray/blue */
   --foreground: 222 47% 11%;      /* Deep navy/black */
   
-  --primary: 221 83% 53%;         /* Vivid Blue */
+  --primary: 207 93% 32%;         /* #06579B - Deep Blue */
   --primary-foreground: 210 40% 98%;
   
   --secondary: 220 14% 94%;       /* Light gray for cards */
@@ -26,7 +26,7 @@
   
   --border: 214 32% 91%;
   --input: 214 32% 91%;
-  --ring: 221 83% 53%;
+  --ring: 207 93% 32%;
   
   --radius: 0.75rem;
 }
@@ -35,7 +35,7 @@
   --background: 222 47% 11%;      /* Deep Navy Background */
   --foreground: 210 40% 98%;      /* Off-white text */
   
-  --primary: 221 83% 53%;
+  --primary: 207 93% 32%;
   --primary-foreground: 210 40% 98%;
   
   --secondary: 217 33% 17%;
@@ -49,7 +49,7 @@
   
   --border: 217 33% 17%;
   --input: 217 33% 17%;
-  --ring: 224 76% 48%;
+  --ring: 207 93% 32%;
 }
 
 @layer base {
@@ -78,7 +78,7 @@
   .mesh-gradient {
     background-color: hsla(220, 30%, 98%, 1);
     background-image: 
-      radial-gradient(at 80% 0%, hsla(221, 83%, 53%, 0.15) 0px, transparent 50%),
+      radial-gradient(at 80% 0%, hsla(207, 93%, 32%, 0.15) 0px, transparent 50%),
       radial-gradient(at 0% 50%, hsla(262, 83%, 58%, 0.15) 0px, transparent 50%),
       radial-gradient(at 80% 50%, hsla(210, 100%, 80%, 0.1) 0px, transparent 50%),
       radial-gradient(at 0% 100%, hsla(222, 47%, 11%, 0.05) 0px, transparent 50%);
@@ -87,7 +87,7 @@
   .dark .mesh-gradient {
     background-color: hsla(222, 47%, 11%, 1);
     background-image: 
-      radial-gradient(at 80% 0%, hsla(221, 83%, 53%, 0.15) 0px, transparent 50%),
+      radial-gradient(at 80% 0%, hsla(207, 93%, 32%, 0.15) 0px, transparent 50%),
       radial-gradient(at 0% 50%, hsla(262, 83%, 58%, 0.15) 0px, transparent 50%),
       radial-gradient(at 80% 50%, hsla(210, 100%, 80%, 0.1) 0px, transparent 50%),
       radial-gradient(at 0% 100%, hsla(0, 0%, 0%, 0.2) 0px, transparent 50%);

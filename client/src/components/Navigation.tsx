@@ -3,6 +3,7 @@ import { Menu, X, ArrowRight } from "lucide-react";
 import { useState } from "react";
 import { Button } from "./ui/button";
 import { motion, AnimatePresence } from "framer-motion";
+import logo from "../../public/flowcast.svg"
 
 export function Navigation() {
   const [location] = useLocation();
@@ -23,15 +24,8 @@ export function Navigation() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-20">
           {/* Logo */}
-          <Link href="/" className="flex items-center space-x-2">
-            <div className="w-8 h-8 rounded-lg bg-primary flex items-center justify-center">
-              <svg viewBox="0 0 24 24" className="w-5 h-5 text-white fill-current">
-                <path d="M12 2L2 7l10 5 10-5-10-5zm0 9l2.5-1.25L12 8.5l-2.5 1.25L12 11zm0 2.5l-5-2.5-5 2.5L12 22l10-8.5-5-2.5-5 2.5z" />
-              </svg>
-            </div>
-            <span className="text-xl font-bold font-display tracking-tight text-foreground">
-              Flowcast
-            </span>
+          <Link href="/" className="space-x-2 flex items-center pt-6">
+            <img src={logo} className="w-40"/>
           </Link>
 
           {/* Desktop Nav */}

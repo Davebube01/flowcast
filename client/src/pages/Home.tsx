@@ -1,4 +1,6 @@
-import { motion } from "framer-motion";
+import { useState, useEffect } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+
 import { Link } from "wouter";
 import {
   ArrowRight,
@@ -27,7 +29,25 @@ const item = {
   show: { opacity: 1, y: 0, transition: { duration: 0.5, ease: "easeOut" } },
 };
 
+const words = [
+  "Growth",
+  "Transformation",
+  "Advancement",
+  "Impact",
+  "Success",
+  "Expansion",
+];
+
 export default function Home() {
+  const [index, setIndex] = useState(0);
+
+useEffect(() => {
+  const interval = setInterval(() => {
+    setIndex((prevIndex) => (prevIndex + 1) % words.length);
+  }, 5000);
+  return () => clearInterval(interval);
+}, []);
+
   return (
     <div className="w-full">
       {/* Hero Section */}
@@ -35,51 +55,96 @@ export default function Home() {
         <div className="absolute inset-0 mesh-gradient -z-10" />
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.div
-            initial="hidden"
-            animate="show"
-            variants={container}
-            className="max-w-3xl"
+        <motion.div
+          initial="hidden"
+          animate="show"
+          variants={container}
+          className="max-w-4xl"
+        >
+          <motion.h1
+            className="text-5xl md:text-7xl font-bold font-display text-foreground tracking-tight leading-[1.1] mb-6"
           >
-            <motion.h1
-              variants={item}
-              className="text-5xl md:text-7xl font-bold font-display text-foreground tracking-tight leading-[1.1] mb-6"
-            >
-              Unlock Smarter <br />
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-accent">
-                Growth with Flowcast.
-              </span>
-            </motion.h1>
-
-            <motion.p
-              variants={item}
-              className="text-xl md:text-2xl text-muted-foreground mb-10 max-w-2xl leading-relaxed"
-            >
-              We build modern, intelligent digital solutions that position you
-              as a market leader. Clarity, simplicity, and confidence.
-            </motion.p>
-
-            <motion.div
-              variants={item}
-              className="flex flex-col sm:flex-row gap-4"
-            >
-              <Link href="/solutions">
-                <Button size="lg" className="text-lg px-8 py-6 rounded-full">
-                  Explore Solutions
-                </Button>
-              </Link>
-              <Link href="/contact">
-                <Button
-                  variant="outline"
-                  size="lg"
-                  className="text-lg px-8 py-6 rounded-full bg-transparent"
+            Engineering <br />
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-accent inline-block min-w-[300px]">
+              <AnimatePresence mode="wait">
+                <motion.span
+                  key={index}
+                  initial="hidden"
+                  animate="visible"
+                  exit="exit"
+                  variants={{
+                    hidden: {},
+                    visible: {},
+                    exit: {},
+                  }}
+                  className="inline-block"
                 >
-                  Talk to an Expert
-                </Button>
-              </Link>
-            </motion.div>
+                  {words[index].split("").map((char, i) => (
+                    <motion.span
+                      key={i}
+                      custom={[i, words[index].length]}
+                      variants={{
+                        hidden: { y: 20, opacity: 0 },
+                        visible: ([i, total]) => ({
+                          y: 0,
+                          opacity: 1,
+                          transition: {
+                            delay: i * 0.05,
+                            type: "spring",
+                            damping: 12,
+                            stiffness: 100,
+                          },
+                        }),
+                        exit: ([i, total]) => ({
+                          y: -20,
+                          opacity: 0,
+                          transition: {
+                            delay: (total - i - 1) * 0.05,
+                            duration: 0.2,
+                          },
+                        }),
+                      }}
+                      className="inline-block"
+                    >
+                      {char}
+                    </motion.span>
+                  ))}
+                </motion.span>
+              </AnimatePresence>
+              <br />
+              with Technology.
+            </span>
+          </motion.h1>
+
+          <motion.p
+            variants={item}
+            className="text-xl md:text-2xl text-muted-foreground mb-10 max-w-2xl leading-relaxed"
+          >
+            We build modern, intelligent digital solutions that position you
+            as a market leader. Clarity, simplicity, and confidence.
+          </motion.p>
+
+          <motion.div
+            variants={item}
+            className="flex flex-col sm:flex-row gap-4"
+          >
+            <Link href="/solutions">
+              <Button size="lg" className="text-lg px-8 py-6 rounded-full">
+                Explore Solutions
+              </Button>
+            </Link>
+            <Link href="/contact">
+              <Button
+                variant="outline"
+                size="lg"
+                className="text-lg px-8 py-6 rounded-full bg-transparent"
+              >
+                Talk to an Expert
+              </Button>
+            </Link>
           </motion.div>
-        </div>
+        </motion.div>
+      </div>
       </section>
 
       {/* Goal-Based Navigation */}
